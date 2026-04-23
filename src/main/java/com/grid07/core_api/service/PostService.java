@@ -17,7 +17,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.redis.core.script.RedisScript;
 import java.util.List;
-
 import com.grid07.core_api.service.NotificationService;
 
 import java.time.Duration;
@@ -70,7 +69,7 @@ public class PostService {
 
         AuthorType authorType = parseAuthorType(request.getAuthorType());
 
-        // ── Guardrail: Vertical Cap ──
+        // Guardrail: Vertical Cap
         if (request.getDepthLevel() > MAX_DEPTH_LEVEL) {
             throw new GuardrailException(
                     "Comment thread too deep. Maximum depth is " + MAX_DEPTH_LEVEL,
@@ -78,7 +77,7 @@ public class PostService {
             );
         }
 
-        // ── Guardrail: Bot-specific checks ──
+        //  Guardrail: Bot-specific checks
         if (authorType == AuthorType.BOT) {
             enforceHorizontalCap(postId);
             enforceCooldownCap(postId, request.getAuthorId(), post.getAuthorId());
